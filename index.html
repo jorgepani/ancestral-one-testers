@@ -5,25 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5E6C8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1309" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Guía de pruebas para los testers de Ancestral One.">
 <title>Ancestral One · Guía para probar la app</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
 <style>
-  html { background: #ECEDE8; }
-  @media (prefers-color-scheme: dark) { html { background: #171A18; } }
+  html { background: #F5E6C8; }
+  @media (prefers-color-scheme: dark) { html { background: #1C1309; } }
 </style>
+</head>
+<body>
 <style>
   :root {
-    --paper:      #ECEDE8;
-    --paper-sunk: #E2E4DD;
-    --ink:        #1E241F;
-    --ink-soft:   #5A6259;
-    --rule:       #C9CCC2;
-    --flint:      #26564F;
-    --flint-soft: #DDE7E3;
-    --amber:      #8A6115;
-    --amber-soft: #F2E9D4;
-    --alert:      #8F3B2D;
+    --paper:      #F5E6C8;
+    --paper-sunk: #FFFFFF;
+    --ink:        #3D1F0A;
+    --ink-soft:   #6B4C2A;
+    --rule:       #E0CDA6;
+    --flint:      #55632B;
+    --flint-soft: #E9EAD8;
+    --amber:      #6B7C3A;
+    --amber-soft: #EDEEDC;
+    --alert:      #C4420E;
 
     --measure: 34rem;
     --step--1: clamp(0.82rem, 0.8rem + 0.1vw, 0.88rem);
@@ -39,41 +43,41 @@
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --paper:      #171A18;
-      --paper-sunk: #1F2321;
-      --ink:        #E7EAE4;
-      --ink-soft:   #9BA398;
-      --rule:       #333A35;
-      --flint:      #7FC0B2;
-      --flint-soft: #1D2E2B;
-      --amber:      #D6AC5C;
-      --amber-soft: #2A2417;
-      --alert:      #E08A78;
+      --paper:      #1C1309;
+      --paper-sunk: #251A0E;
+      --ink:        #F2E4C9;
+      --ink-soft:   #BFA57F;
+      --rule:       #3D2E1B;
+      --flint:      #A9BC6B;
+      --flint-soft: #2A2E18;
+      --amber:      #A9BC6B;
+      --amber-soft: #262A16;
+      --alert:      #FF8355;
     }
   }
   :root[data-theme="dark"] {
-    --paper:      #171A18;
-    --paper-sunk: #1F2321;
-    --ink:        #E7EAE4;
-    --ink-soft:   #9BA398;
-    --rule:       #333A35;
-    --flint:      #7FC0B2;
-    --flint-soft: #1D2E2B;
-    --amber:      #D6AC5C;
-    --amber-soft: #2A2417;
-    --alert:      #E08A78;
+    --paper:      #1C1309;
+    --paper-sunk: #251A0E;
+    --ink:        #F2E4C9;
+    --ink-soft:   #BFA57F;
+    --rule:       #3D2E1B;
+    --flint:      #A9BC6B;
+    --flint-soft: #2A2E18;
+    --amber:      #A9BC6B;
+    --amber-soft: #262A16;
+    --alert:      #FF8355;
   }
   :root[data-theme="light"] {
-    --paper:      #ECEDE8;
-    --paper-sunk: #E2E4DD;
-    --ink:        #1E241F;
-    --ink-soft:   #5A6259;
-    --rule:       #C9CCC2;
-    --flint:      #26564F;
-    --flint-soft: #DDE7E3;
-    --amber:      #8A6115;
-    --amber-soft: #F2E9D4;
-    --alert:      #8F3B2D;
+    --paper:      #F5E6C8;
+    --paper-sunk: #FFFFFF;
+    --ink:        #3D1F0A;
+    --ink-soft:   #6B4C2A;
+    --rule:       #E0CDA6;
+    --flint:      #55632B;
+    --flint-soft: #E9EAD8;
+    --amber:      #6B7C3A;
+    --amber-soft: #EDEEDC;
+    --alert:      #C4420E;
   }
 
   * { box-sizing: border-box; }
@@ -271,8 +275,6 @@
   }
 </style>
 
-</head>
-<body>
 <div class="wrap">
 
   <header class="masthead">
