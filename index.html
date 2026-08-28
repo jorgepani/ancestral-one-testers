@@ -236,6 +236,33 @@
   }
   .title { flex: 1 1 auto; }
 
+  /* El galón es lo único que dice "esto se abre". Sin él, un desplegable
+     cerrado parece un título y nadie lo toca — pasó con los primeros testers. */
+  .chev {
+    flex: none;
+    display: flex;
+    align-items: center;
+    color: var(--flint);
+    transition: transform 160ms ease;
+  }
+  details[open] .chev { transform: rotate(180deg); }
+
+  summary:active { background: var(--flint-soft); }
+  @media (hover: hover) {
+    summary:hover { background: var(--flint-soft); }
+  }
+
+  .comoabrir {
+    font-family: var(--mono);
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+    margin: -0.35rem 0 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .comoabrir .chev { color: var(--ink-soft); }
+
   .body { padding: 0 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.9rem; }
   .body > :first-child { border-top: 1px solid var(--rule); padding-top: 0.9rem; }
 
@@ -352,10 +379,11 @@
 
   <section>
     <h2>Las misiones</h2>
+    <p class="comoabrir"><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Toca cada misión para abrirla. La primera ya está abierta.</p>
     <div class="missions">
 
-      <details id="m1">
-        <summary><span class="num">01</span><span class="title">Entrar</span><span class="who solo">A + B</span></summary>
+      <details id="m1" open>
+        <summary><span class="num">01</span><span class="title">Entrar</span><span class="who solo">A + B</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
         <div class="body">
           <div>
             <h3>Instalar la app — Android</h3>
@@ -410,7 +438,7 @@
       </details>
 
       <details id="m2">
-        <summary><span class="num">02</span><span class="title">Tu perfil</span><span class="who solo">A + B</span></summary>
+        <summary><span class="num">02</span><span class="title">Tu perfil</span><span class="who solo">A + B</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
         <div class="body">
           <div>
             <h3>Qué hacer</h3>
@@ -435,7 +463,7 @@
       </details>
 
       <details id="m3">
-        <summary><span class="num">03</span><span class="title">Tus preguntas de match</span><span class="flag">sin probar</span></summary>
+        <summary><span class="num">03</span><span class="title">Tus preguntas de match</span><span class="flag">sin probar</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
         <div class="body">
           <div class="note">
             <p style="margin:0">Esta parte es nueva del todo y <strong>no la ha probado nadie en un móvil de verdad</strong>. Míratela con lupa.</p>
@@ -467,7 +495,7 @@
       </details>
 
       <details id="m4">
-        <summary><span class="num">04</span><span class="title">Encontrar gente</span><span class="who solo">A + B</span></summary>
+        <summary><span class="num">04</span><span class="title">Encontrar gente</span><span class="who solo">A + B</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
         <div class="body">
           <div>
             <h3>Qué hacer</h3>
@@ -493,7 +521,7 @@
       </details>
 
       <details id="m5">
-        <summary><span class="num">05</span><span class="title">El match con preguntas</span><span class="flag">sin probar</span></summary>
+        <summary><span class="num">05</span><span class="title">El match con preguntas</span><span class="flag">sin probar</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
         <div class="body">
           <div class="note">
             <p style="margin:0">La parte más importante de la app, y tampoco la ha probado nadie en un móvil. Hacedla <strong>con los dos móviles delante</strong>. Los dos necesitáis tres preguntas puestas.</p>
@@ -534,7 +562,7 @@
       </details>
 
       <details id="m6">
-        <summary><span class="num">06</span><span class="title">Chatear</span><span class="flag">recién tocado</span></summary>
+        <summary><span class="num">06</span><span class="title">Chatear</span><span class="flag">recién tocado</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
         <div class="body">
           <div class="note">
             <p style="margin:0">Aquí acabamos de arreglar dos cosas y necesitamos saber si están bien de verdad. Los dos móviles delante.</p>
@@ -565,7 +593,7 @@
       </details>
 
       <details id="m7">
-        <summary><span class="num">07</span><span class="title">Proponer una cita</span><span class="who">A → B</span></summary>
+        <summary><span class="num">07</span><span class="title">Proponer una cita</span><span class="who">A → B</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
         <div class="body">
           <div>
             <h3>Qué hacer</h3>
@@ -590,7 +618,7 @@
       </details>
 
       <details id="m8">
-        <summary><span class="num">08</span><span class="title">Cuando alguien se porta mal</span><span class="flag">sin probar</span></summary>
+        <summary><span class="num">08</span><span class="title">Cuando alguien se porta mal</span><span class="flag">sin probar</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
         <div class="body">
           <div>
             <h3>Qué hacer</h3>
@@ -616,7 +644,7 @@
       </details>
 
       <details id="m9">
-        <summary><span class="num">09</span><span class="title">Grupos y eventos</span><span class="who solo">A + B</span></summary>
+        <summary><span class="num">09</span><span class="title">Grupos y eventos</span><span class="who solo">A + B</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
         <div class="body">
           <div>
             <h3>Qué hacer</h3>
