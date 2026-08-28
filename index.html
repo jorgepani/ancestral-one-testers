@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Guía de pruebas para los testers de Ancestral One.">
+<title>Ancestral One · Guía para probar la app</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+<style>
+  html { background: #ECEDE8; }
+  @media (prefers-color-scheme: dark) { html { background: #171A18; } }
+</style>
+<style>
+  :root {
+    --paper:      #ECEDE8;
+    --paper-sunk: #E2E4DD;
+    --ink:        #1E241F;
+    --ink-soft:   #5A6259;
+    --rule:       #C9CCC2;
+    --flint:      #26564F;
+    --flint-soft: #DDE7E3;
+    --amber:      #8A6115;
+    --amber-soft: #F2E9D4;
+    --alert:      #8F3B2D;
+
+    --measure: 34rem;
+    --step--1: clamp(0.82rem, 0.8rem + 0.1vw, 0.88rem);
+    --step-0:  clamp(1rem, 0.97rem + 0.15vw, 1.08rem);
+    --step-1:  clamp(1.2rem, 1.12rem + 0.4vw, 1.4rem);
+    --step-2:  clamp(1.5rem, 1.35rem + 0.75vw, 2rem);
+    --step-3:  clamp(2rem, 1.7rem + 1.5vw, 3rem);
+
+    --serif: ui-serif, Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper:      #171A18;
+      --paper-sunk: #1F2321;
+      --ink:        #E7EAE4;
+      --ink-soft:   #9BA398;
+      --rule:       #333A35;
+      --flint:      #7FC0B2;
+      --flint-soft: #1D2E2B;
+      --amber:      #D6AC5C;
+      --amber-soft: #2A2417;
+      --alert:      #E08A78;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:      #171A18;
+    --paper-sunk: #1F2321;
+    --ink:        #E7EAE4;
+    --ink-soft:   #9BA398;
+    --rule:       #333A35;
+    --flint:      #7FC0B2;
+    --flint-soft: #1D2E2B;
+    --amber:      #D6AC5C;
+    --amber-soft: #2A2417;
+    --alert:      #E08A78;
+  }
+  :root[data-theme="light"] {
+    --paper:      #ECEDE8;
+    --paper-sunk: #E2E4DD;
+    --ink:        #1E241F;
+    --ink-soft:   #5A6259;
+    --rule:       #C9CCC2;
+    --flint:      #26564F;
+    --flint-soft: #DDE7E3;
+    --amber:      #8A6115;
+    --amber-soft: #F2E9D4;
+    --alert:      #8F3B2D;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: var(--step-0);
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .wrap {
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  /* ── Cabecera ─────────────────────────────────────────── */
+  .masthead { display: flex; flex-direction: column; gap: 0.75rem; }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: var(--step--1);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--flint);
+  }
+  h1 {
+    font-family: var(--serif);
+    font-size: var(--step-3);
+    line-height: 1.05;
+    font-weight: 600;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .standfirst { color: var(--ink-soft); margin: 0; text-wrap: pretty; }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: var(--step-2);
+    line-height: 1.15;
+    font-weight: 600;
+    margin: 0 0 0.75rem;
+    text-wrap: balance;
+  }
+  h3 {
+    font-family: var(--sans);
+    font-size: var(--step-0);
+    font-weight: 700;
+    margin: 0 0 0.4rem;
+  }
+  p { margin: 0 0 0.85rem; text-wrap: pretty; }
+  p:last-child { margin-bottom: 0; }
+  ul, ol { margin: 0 0 0.85rem; padding-left: 1.2rem; }
+  li { margin-bottom: 0.4rem; }
+  li:last-child { margin-bottom: 0; }
+  strong { font-weight: 700; }
+  section { scroll-margin-top: 1rem; }
+
+  /* ── Plantilla de reporte ─────────────────────────────── */
+  .form {
+    background: var(--paper-sunk);
+    border: 1px dashed var(--rule);
+    padding: 1rem;
+    font-family: var(--mono);
+    font-size: var(--step--1);
+    line-height: 1.75;
+    white-space: pre-wrap;
+    overflow-x: auto;
+  }
+  .form b { color: var(--flint); font-weight: 700; }
+
+  .copy {
+    margin-top: 0.75rem;
+    font-family: var(--mono);
+    font-size: var(--step--1);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: none;
+    color: var(--flint);
+    border: 1.5px solid var(--flint);
+    padding: 0.5rem 0.9rem;
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+  .copy:hover, .copy:focus-visible { background: var(--flint); color: var(--paper); }
+  .copy[data-done="1"] { background: var(--flint); color: var(--paper); }
+
+  /* ── Avisos ───────────────────────────────────────────── */
+  .note {
+    border-left: 3px solid var(--amber);
+    background: var(--amber-soft);
+    padding: 0.9rem 1rem;
+  }
+  .note h3 { color: var(--amber); }
+
+  .tell {
+    border-left: 3px solid var(--alert);
+    padding: 0.15rem 0 0.15rem 0.9rem;
+  }
+  .tell h3 { color: var(--alert); }
+
+  /* ── Misiones ─────────────────────────────────────────── */
+  .missions { display: flex; flex-direction: column; gap: 0.6rem; }
+
+  details {
+    border: 1px solid var(--rule);
+    background: var(--paper-sunk);
+  }
+  details[open] { border-color: var(--flint); }
+
+  summary {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    padding: 0.9rem 1rem;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 600;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: 2px solid var(--flint); outline-offset: -2px; }
+
+  .num {
+    font-family: var(--mono);
+    font-size: var(--step--1);
+    color: var(--flint);
+    font-weight: 700;
+    flex: none;
+  }
+  .who {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    border: 1px solid var(--flint);
+    color: var(--flint);
+    padding: 0.05rem 0.4rem;
+    white-space: nowrap;
+    flex: none;
+  }
+  .who.solo { background: var(--flint); color: var(--paper); }
+  .flag {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    background: var(--alert);
+    color: var(--paper);
+    padding: 0.05rem 0.4rem;
+    white-space: nowrap;
+    flex: none;
+  }
+  .title { flex: 1 1 auto; }
+
+  .body { padding: 0 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.9rem; }
+  .body > :first-child { border-top: 1px solid var(--rule); padding-top: 0.9rem; }
+
+  .done {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--mono);
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+    border-top: 1px solid var(--rule);
+    padding-top: 0.8rem;
+    cursor: pointer;
+  }
+  .done input { accent-color: var(--flint); width: 1.05rem; height: 1.05rem; }
+
+  .arrow { color: var(--flint); font-weight: 700; }
+
+  code {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    background: var(--flint-soft);
+    padding: 0.05em 0.35em;
+  }
+
+  hr { border: none; border-top: 1px solid var(--rule); margin: 0; }
+
+  footer {
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+    border-top: 1px solid var(--rule);
+    padding-top: 1.25rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="eyebrow">Ancestral One · pruebas cerradas</div>
+    <h1>Guía para probar la app</h1>
+    <p class="standfirst">Esto no es un examen: cuanto más la rompas, mejor. Un fallo que encuentres tú ahora es un fallo que no encuentra un desconocido el día del lanzamiento.</p>
+  </header>
+
+  <section>
+    <p><strong>Tiempo.</strong> Las misiones van de menos a más. Con una o dos por sesión vas sobrado. No hace falta hacerlas en un día, pero la 1 y la 2 sí van primero.</p>
+    <p><strong>Necesitas pareja.</strong> Media app va de dos personas: hacer match, chatear, proponer una cita. Ponte de acuerdo con otro tester y decidid quién es <strong>A</strong> y quién es <strong>B</strong>. En cada misión pone quién hace qué.</p>
+  </section>
+
+  <hr>
+
+  <section>
+    <h2>Cómo nos cuentas un fallo</h2>
+    <p>Al grupo de WhatsApp, y siempre con estas cinco líneas:</p>
+    <div class="form" id="tpl"><b>QUÉ HACÍA:</b> iba a enviar un mensaje en el chat
+<b>QUÉ ESPERABA:</b> que se enviara
+<b>QUÉ PASÓ:</b> se quedó girando y no salió nada
+<b>HORA:</b> 17:42
+<b>MÓVIL:</b> iPhone 13</div>
+    <button class="copy" id="copy" type="button">Copiar plantilla</button>
+    <p style="margin-top:1rem"><strong>La hora es lo más importante de todo.</strong> Con ella podemos ir al registro del servidor y ver qué pasó en ese segundo exacto. Sin ella, muchas veces no hay forma de saberlo. No hace falta que sea exacta: el minuto vale.</p>
+    <p>Añade una captura si te da tiempo — un vídeo corto vale por diez capturas. Y si el fallo va y viene, dilo: <strong>«me ha pasado 2 de 5 veces»</strong> es una información valiosísima, y muy distinta de «no funciona».</p>
+  </section>
+
+  <section class="note">
+    <h3>Tres cosas que parecen fallos y no lo son</h3>
+    <p>Léelas antes de empezar o nos vas a reportar las tres.</p>
+    <ol>
+      <li><strong>La lista de gente tarda hasta 30 minutos en refrescarse.</strong> La app calcula tu lista de afinidad y la guarda media hora para no rehacerla cada vez. Si otro tester se acaba de registrar, no lo vas a ver al momento.</li>
+      <li><strong>Para que dos personas se vean hacen falta tres cosas:</strong> que os cuadren los géneros —la app empareja en los dos sentidos, así que dos testers que busquen lo mismo no se verán nunca—, que los dos tengáis la ubicación activada, y que estéis a menos de 800 km.</li>
+      <li><strong>No hay notificaciones.</strong> Ninguna. La app no avisa de nada cuando está cerrada: hay que abrirla para ver si ha pasado algo.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Lo que ya sabemos que falta</h2>
+    <p>No hace falta que reportes nada de esto. Está sin construir a propósito:</p>
+    <ul>
+      <li>Notificaciones al móvil.</li>
+      <li>Borrar la cuenta o descargar tus datos desde la app.</li>
+      <li>La pestaña de notificaciones dentro de la app está vacía.</li>
+      <li>La app en inglés está a medias — úsala en español.</li>
+      <li>Verificación de edad.</li>
+      <li>Las fotos tienen un tope de 6.</li>
+    </ul>
+    <p>Si encuentras algo de esta lista, no es un hallazgo. Cualquier <em>otra</em> cosa rara, sí.</p>
+  </section>
+
+  <hr>
+
+  <section>
+    <h2>Las misiones</h2>
+    <div class="missions">
+
+      <details id="m1">
+        <summary><span class="num">01</span><span class="title">Entrar</span><span class="who solo">A + B</span></summary>
+        <div class="body">
+          <div>
+            <h3>Instalar la app — Android</h3>
+            <p>Va por la <strong>prueba interna de Google Play</strong>, y empieza contigo:</p>
+            <ol>
+              <li><strong>Mándale tu correo de Google a Jorge o a David.</strong> Tiene que ser <strong>el mismo con el que entras a Google Play en el móvil donde vas a probar</strong>. Si tienes varias cuentas, fíjate bien en cuál es: es el fallo más común y deja la instalación bloqueada.</li>
+              <li>Te apuntamos a la prueba y te pasamos un <strong>enlace de acceso</strong>.</li>
+              <li>Abre ese enlace <strong>en el mismo móvil</strong> y acepta ser probador.</li>
+              <li>En esa misma página aparece el enlace para descargarla en Google Play. Instálala como cualquier otra app.</li>
+            </ol>
+            <p style="color:var(--ink-soft)">Si Google Play dice que <strong>no encuentra la aplicación</strong>, no has hecho nada mal: a veces tarda un rato en aparecer después de aceptar. Espera y vuelve a intentarlo. Si al día siguiente sigue igual, avísanos.</p>
+          </div>
+          <div>
+            <h3>Instalar la app — iPhone</h3>
+            <p>En iPhone va por <strong>TestFlight</strong>, y empieza contigo:</p>
+            <ol>
+              <li><strong>Mándale tu correo electrónico a Jorge o a David.</strong> Mejor el mismo que usas en la App Store, así te ahorras líos. Sin este paso no puedes hacer nada más.</li>
+              <li>Te apuntamos a la lista de probadores. A partir de ahí <strong>te llega un correo de TestFlight</strong> — de Apple, no nuestro. Si no lo ves en un rato, <strong>mira en spam</strong>.</li>
+              <li>Instala <strong>TestFlight</strong> desde la App Store — es una app de Apple, gratis.</li>
+              <li>Abre el correo, pulsa el botón para verlo en TestFlight, y dale a <strong>Aceptar</strong> y luego a <strong>Instalar</strong>.</li>
+            </ol>
+          </div>
+          <div class="note">
+            <p style="margin:0"><strong>Durante todas las pruebas, en los dos sistemas:</strong> cuando arreglemos algo te llegará una versión nueva. <strong>Instálala en cuanto puedas</strong> — si no, acabarás reportando fallos que ya están corregidos. En iPhone te avisa TestFlight; en Android llega sola por Google Play, como cualquier otra actualización.</p>
+          </div>
+          <div>
+            <h3>Qué hacer</h3>
+            <ol>
+              <li>Pide un código de invitación a <strong>Jorge o a David</strong>.</li>
+              <li>Abre la app.</li>
+              <li>Mete el código y regístrate con tu correo.</li>
+              <li>Ve al correo, pulsa el enlace y vuelve a la app.</li>
+              <li>Completa el registro por pasos hasta el final.</li>
+            </ol>
+          </div>
+          <p><span class="arrow">→</span> Al terminar entras a la pantalla principal y no te vuelve a pedir el código.</p>
+          <div class="tell">
+            <h3>Avísanos si</h3>
+            <ul>
+              <li>El enlace del correo no abre la app, o la abre en blanco.</li>
+              <li>La app se instala pero al abrirla se cierra sola.</li>
+              <li>Pasa un día largo y el correo de TestFlight no llega, ni siquiera a spam.</li>
+              <li>Aceptas la invitación en Android y Google Play sigue sin encontrar la app al día siguiente.</li>
+              <li>Te pide el código otra vez después de meterlo bien.</li>
+              <li>Te deja terminar con algún dato sin rellenar.</li>
+              <li>Cierras a mitad del registro, vuelves, y no sabe por dónde ibas.</li>
+            </ul>
+          </div>
+          <label class="done"><input type="checkbox" data-m="1"> Hecha</label>
+        </div>
+      </details>
+
+      <details id="m2">
+        <summary><span class="num">02</span><span class="title">Tu perfil</span><span class="who solo">A + B</span></summary>
+        <div class="body">
+          <div>
+            <h3>Qué hacer</h3>
+            <ol>
+              <li>Sube al menos dos fotos. Cámbialas de orden y borra una.</li>
+              <li>Escribe tu bio y elige actividades y valores.</li>
+              <li>Cambia tu privacidad entre Abierto, Selectivo y Privado.</li>
+              <li>Pulsa «Actualizar mi ubicación» y acepta el permiso.</li>
+            </ol>
+          </div>
+          <p><span class="arrow">→</span> Todo lo que guardas sigue ahí al salir y volver a entrar.</p>
+          <div class="tell">
+            <h3>Avísanos si</h3>
+            <ul>
+              <li>Subes una foto y no aparece, o aparece otra.</li>
+              <li>Cambias algo, sales, vuelves y se ha perdido.</li>
+              <li>Dices que <em>no</em> al permiso de ubicación y la app se atasca.</li>
+            </ul>
+          </div>
+          <label class="done"><input type="checkbox" data-m="2"> Hecha</label>
+        </div>
+      </details>
+
+      <details id="m3">
+        <summary><span class="num">03</span><span class="title">Tus preguntas de match</span><span class="flag">sin probar</span></summary>
+        <div class="body">
+          <div class="note">
+            <p style="margin:0">Esta parte es nueva del todo y <strong>no la ha probado nadie en un móvil de verdad</strong>. Míratela con lupa.</p>
+          </div>
+          <div>
+            <h3>Qué hacer</h3>
+            <ol>
+              <li>Perfil <span class="arrow">›</span> Preguntas de match.</li>
+              <li>Añade <strong>una</strong> y guarda. Sal y vuelve: tiene que seguir ahí.</li>
+              <li>Añade dos más. Al llegar a tres ya no debe dejarte añadir otra.</li>
+              <li>Cambia el texto de la primera y guarda.</li>
+              <li>Quita una y guarda.</li>
+              <li>Quítalas <strong>todas</strong> y guarda. Lee el aviso antes de confirmar.</li>
+              <li>Vuelve a crear tres: te hacen falta para la misión 5.</li>
+            </ol>
+          </div>
+          <p><span class="arrow">→</span> El botón de guardar solo se activa cuando has cambiado algo, y lo que guardas está ahí al volver.</p>
+          <div class="tell">
+            <h3>Avísanos si</h3>
+            <ul>
+              <li>Guardas y al volver ves otra cosa, o una pregunta repetida.</li>
+              <li>El botón de guardar se queda gris después de escribir.</li>
+              <li>El texto de arriba dice que no tienes preguntas cuando sí las tienes, o al revés.</li>
+              <li>Se queda cargando para siempre.</li>
+            </ul>
+          </div>
+          <label class="done"><input type="checkbox" data-m="3"> Hecha</label>
+        </div>
+      </details>
+
+      <details id="m4">
+        <summary><span class="num">04</span><span class="title">Encontrar gente</span><span class="who solo">A + B</span></summary>
+        <div class="body">
+          <div>
+            <h3>Qué hacer</h3>
+            <ol>
+              <li>Ve a la pestaña de la llama y mira los perfiles.</li>
+              <li>Entra en uno.</li>
+              <li>Da <em>like</em> a alguien y <em>pasa</em> de otro.</li>
+            </ol>
+          </div>
+          <p><span class="arrow">→</span> De quien pasas no vuelve a salirte.</p>
+          <div class="tell">
+            <h3>Avísanos si</h3>
+            <ul>
+              <li>Te sale gente a la que ya diste like o pasaste.</li>
+              <li><strong>Te sales tú.</strong></li>
+              <li>Ves una foto que no debería verse: quien esté en modo Privado tiene que salir borroso o con avatar.</li>
+              <li>La lista se queda vacía sin explicar por qué.</li>
+            </ul>
+          </div>
+          <p style="color:var(--ink-soft)">Si tu pareja y tú no os veis, repasa antes las tres condiciones de arriba: no es necesariamente un fallo.</p>
+          <label class="done"><input type="checkbox" data-m="4"> Hecha</label>
+        </div>
+      </details>
+
+      <details id="m5">
+        <summary><span class="num">05</span><span class="title">El match con preguntas</span><span class="flag">sin probar</span></summary>
+        <div class="body">
+          <div class="note">
+            <p style="margin:0">La parte más importante de la app, y tampoco la ha probado nadie en un móvil. Hacedla <strong>con los dos móviles delante</strong>. Los dos necesitáis tres preguntas puestas.</p>
+          </div>
+          <div>
+            <h3>Qué hacer</h3>
+            <ol>
+              <li><strong>A</strong> da like a <strong>B</strong>.</li>
+              <li><strong>B</strong> da like a <strong>A</strong>.</li>
+              <li>A uno le tocará responder las preguntas del otro. Respondedlas.</li>
+              <li>El otro las recibe: <strong>tiene que ver las respuestas</strong> antes de decidir.</li>
+              <li>Acepta el match.</li>
+            </ol>
+          </div>
+          <p><span class="arrow">→</span> Al aceptar se abre la conversación.</p>
+          <div class="tell">
+            <h3>Avísanos si</h3>
+            <ul>
+              <li>Tras el like mutuo no pasa nada, o no aparece por ningún lado.</li>
+              <li>Te toca responder y no ves las preguntas, o ves las tuyas en vez de las suyas.</li>
+              <li>Aceptas y no ves las respuestas que te escribió.</li>
+              <li>Aceptas y no se abre ninguna conversación.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Y ahora la parte rara, que es la que más nos interesa</h3>
+            <ol start="6">
+              <li>Con una solicitud <strong>a medias</strong> —respondida pero sin aceptar—, quien tiene las preguntas va a Perfil <span class="arrow">›</span> Preguntas de match y <strong>cambia el texto de una</strong>.</li>
+              <li>Vuelve a la solicitud y mira las respuestas.</li>
+            </ol>
+            <p><span class="arrow">→</span> La respuesta tiene que seguir apareciendo con <strong>la pregunta de antes</strong>, la que el otro contestó de verdad. Si ves la pregunta nueva pegada a la respuesta vieja, eso es un fallo y queremos saberlo.</p>
+            <ol start="8">
+              <li>Ahora <strong>borra todas</strong> tus preguntas con una solicitud a medias. Esa solicitud tiene que seguir viva y poder aceptarse o rechazarse.</li>
+            </ol>
+          </div>
+          <label class="done"><input type="checkbox" data-m="5"> Hecha</label>
+        </div>
+      </details>
+
+      <details id="m6">
+        <summary><span class="num">06</span><span class="title">Chatear</span><span class="flag">recién tocado</span></summary>
+        <div class="body">
+          <div class="note">
+            <p style="margin:0">Aquí acabamos de arreglar dos cosas y necesitamos saber si están bien de verdad. Los dos móviles delante.</p>
+          </div>
+          <div>
+            <h3>Qué hacer</h3>
+            <ol>
+              <li><strong>A</strong> escribe un mensaje. <strong>B</strong> lo recibe.</li>
+              <li><strong>B</strong> deja abierta la lista de conversaciones <em>sin entrar al chat</em>. <strong>A</strong> le escribe otra vez.<br><span class="arrow">→</span> La lista de B tiene que <strong>moverse sola</strong>, sin tocar nada.</li>
+              <li><strong>B</strong> entra al chat. <strong>A</strong> mira sus propios mensajes.<br><span class="arrow">→</span> El check de A tiene que <strong>ponerse azul solo</strong>, sin salir de la pantalla.</li>
+              <li>Charlad un rato, varios mensajes cada uno.</li>
+              <li><strong>B</strong> sale del chat y <strong>A</strong> le escribe otra vez.<br><span class="arrow">→</span> La lista de B tiene que <strong>seguir moviéndose sola</strong>. Si a partir de aquí se queda quieta hasta que tiras hacia abajo, avísanos: es justo el fallo que acabamos de arreglar.</li>
+              <li>Uno borra un mensaje suyo (mantén pulsado). Tiene que desaparecer también en el otro móvil.</li>
+              <li>Uno <strong>retira la conversación</strong> desde el menú de arriba. Desaparece para los dos. Si el otro la tenía abierta y escribe, tiene que avisarle y sacarle de ahí, no dejarle escribiendo al vacío.</li>
+            </ol>
+          </div>
+          <div class="tell">
+            <h3>Avísanos si</h3>
+            <ul>
+              <li>El check nunca se pone azul, o se pone a veces sí y a veces no — <strong>dinos cuántas de cuántas</strong>.</li>
+              <li>La lista de conversaciones se queda congelada.</li>
+              <li>Un mensaje tarda mucho, o llega dos veces.</li>
+              <li>Escribes en un chat que el otro ya había retirado y no te lo dice claro.</li>
+            </ul>
+          </div>
+          <label class="done"><input type="checkbox" data-m="6"> Hecha</label>
+        </div>
+      </details>
+
+      <details id="m7">
+        <summary><span class="num">07</span><span class="title">Proponer una cita</span><span class="who">A → B</span></summary>
+        <div class="body">
+          <div>
+            <h3>Qué hacer</h3>
+            <ol>
+              <li><strong>A</strong> entra en el perfil de alguien con quien <em>no</em> tiene conversación y le propone una cita.</li>
+              <li><strong>B</strong> la recibe y la <strong>rechaza</strong>.</li>
+              <li><strong>A</strong> intenta proponerle otra a la misma persona.<br><span class="arrow">→</span> No debe dejarle: el rechazo es definitivo con esa persona.</li>
+              <li><strong>A</strong> propone a dos personas distintas y deja las dos sin contestar. Luego intenta una tercera.<br><span class="arrow">→</span> No debe dejarle: solo se permiten dos a la vez.</li>
+            </ol>
+          </div>
+          <div class="tell">
+            <h3>Avísanos si</h3>
+            <ul>
+              <li>Te deja proponer otra vez a quien te rechazó.</li>
+              <li>Te deja tener tres esperando respuesta.</li>
+              <li>Al aceptar una propuesta no se abre la conversación.</li>
+              <li>El aviso de por qué no te deja es confuso o no aparece.</li>
+            </ul>
+          </div>
+          <label class="done"><input type="checkbox" data-m="7"> Hecha</label>
+        </div>
+      </details>
+
+      <details id="m8">
+        <summary><span class="num">08</span><span class="title">Cuando alguien se porta mal</span><span class="flag">sin probar</span></summary>
+        <div class="body">
+          <div>
+            <h3>Qué hacer</h3>
+            <ol>
+              <li><strong>A</strong> bloquea a <strong>B</strong> desde el menú del chat. Lee lo que dice antes de confirmar.</li>
+              <li>Comprueba en el móvil de <strong>B</strong> que <strong>no le ha llegado ningún aviso</strong> y que no hay forma de saber que le han bloqueado. Tiene que ser invisible.</li>
+              <li><strong>A</strong> va a Perfil <span class="arrow">›</span> Ajustes <span class="arrow">›</span> Usuarios bloqueados: B tiene que estar ahí.</li>
+              <li><strong>A</strong> desbloquea a B. Ojo: <strong>la conversación no vuelve</strong>. Es a propósito.</li>
+              <li>Prueba también a <strong>denunciar</strong>, con la casilla de bloquear marcada y sin marcarla.</li>
+            </ol>
+          </div>
+          <div class="tell">
+            <h3>Avísanos si</h3>
+            <ul>
+              <li>Al bloqueado le llega cualquier aviso, o nota algo que le delate.</li>
+              <li>Después de bloquear seguís viéndoos en la lista de gente.</li>
+              <li>La lista de bloqueados sale vacía o con quien no es.</li>
+              <li>Denuncias y no pasa nada visible, o dice que ha fallado.</li>
+            </ul>
+          </div>
+          <label class="done"><input type="checkbox" data-m="8"> Hecha</label>
+        </div>
+      </details>
+
+      <details id="m9">
+        <summary><span class="num">09</span><span class="title">Grupos y eventos</span><span class="who solo">A + B</span></summary>
+        <div class="body">
+          <div>
+            <h3>Qué hacer</h3>
+            <ol>
+              <li>Mira la pestaña de grupos: deberías estar en el de tu zona automáticamente.</li>
+              <li>Entra en uno, lee los anuncios y escribe si te deja.</li>
+              <li>Mira los eventos, apúntate a uno y luego bórrate.</li>
+            </ol>
+          </div>
+          <div class="tell">
+            <h3>Avísanos si</h3>
+            <ul>
+              <li>No estás en ningún grupo aunque pusiste tu ciudad.</li>
+              <li>Escribes en un grupo y el mensaje no aparece.</li>
+              <li>Te apuntas a un evento y el número de asistentes no cambia.</li>
+            </ul>
+          </div>
+          <label class="done"><input type="checkbox" data-m="9"> Hecha</label>
+        </div>
+      </details>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Trampas a propósito</h2>
+    <p>Cuando termines lo demás, pórtate mal con la app. Aquí es donde salen los fallos buenos.</p>
+    <ul>
+      <li><strong>Doble toque rápido.</strong> Pulsa dos veces seguidas y rápido el botón de enviar un mensaje, de mandar una propuesta o de guardar tus preguntas. ¿Se manda dos veces? ¿Sale duplicado?</li>
+      <li><strong>Modo avión</strong> en mitad de una acción. ¿Te lo dice claramente o se queda girando para siempre? Quítalo y mira si se recupera sola.</li>
+      <li><strong>Cerrar la app de golpe</strong> mientras algo carga, y volver a abrirla.</li>
+      <li><strong>Cobertura mala.</strong> Si te metes en un ascensor o en el metro, aprovecha y usa la app ahí. Luego mira si sigue bien al salir — <strong>nos interesa mucho el chat en este caso</strong>.</li>
+      <li><strong>Dejarla abierta y quieta media hora</strong>, volver y usarla sin cerrarla.</li>
+      <li><strong>Texto muy largo, emojis y saltos de línea</strong> en la bio, en un mensaje o en tus preguntas.</li>
+      <li><strong>Girar el móvil</strong> en cualquier pantalla.</li>
+    </ul>
+  </section>
+
+  <section class="note">
+    <h3>Si la app se rompe del todo</h3>
+    <ol>
+      <li>Anota <strong>la hora</strong>.</li>
+      <li>Cuenta qué estabas haciendo justo antes, aunque parezca que no tiene que ver.</li>
+      <li>Ciérrala del todo y vuelve a abrirla. Dinos si vuelve a pasar o fue una vez.</li>
+    </ol>
+  </section>
+
+  <footer>
+    <p>Y lo más importante: <strong>si algo te parece raro, cuéntalo aunque creas que es culpa tuya</strong>. Nueve de cada diez veces no lo es — y si lo es, significa que la app no está explicando bien lo que hay que hacer, que también es un fallo nuestro.</p>
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    var KEY = 'ao-testers-done';
+
+    function read() {
+      try { return JSON.parse(localStorage.getItem(KEY) || '{}'); }
+      catch (e) { return {}; }
+    }
+    function write(state) {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    var state = read();
+    var boxes = document.querySelectorAll('input[type="checkbox"][data-m]');
+    Array.prototype.forEach.call(boxes, function (box) {
+      var id = box.getAttribute('data-m');
+      box.checked = state[id] === true;
+      box.addEventListener('change', function () {
+        state[id] = box.checked;
+        write(state);
+      });
+    });
+
+    var btn = document.getElementById('copy');
+    btn.addEventListener('click', function () {
+      var text = 'QUÉ HACÍA: \nQUÉ ESPERABA: \nQUÉ PASÓ: \nHORA: \nMÓVIL: ';
+      function done() {
+        btn.textContent = 'Copiada';
+        btn.setAttribute('data-done', '1');
+        setTimeout(function () {
+          btn.textContent = 'Copiar plantilla';
+          btn.removeAttribute('data-done');
+        }, 2000);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'absolute';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  })();
+</script>
+</body>
+</html>
